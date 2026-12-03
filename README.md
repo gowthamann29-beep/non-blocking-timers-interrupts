@@ -63,3 +63,6 @@ void loop() {
     Serial.println("[Task B - 1000ms] Status LED Toggled");
   }
 }
+
+## Circuit Wiring
+(For Wokwi / Tinkercad / Hardware)ComponentArduino Uno PinNotesPotentiometerA0 (SIG), 5V (VCC), GNDSimulates analog sensor inputStatus LED (Green)Pin 13 (via 220Ω resistor) & GNDControlled by Task B (1000 ms)Alert LED (Red)Pin 8 (via 220Ω resistor) & GNDToggled instantly by InterruptPush ButtonPin 2 and GNDUses internal pull-up (INPUT_PULLUP)
