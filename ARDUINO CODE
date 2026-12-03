@@ -66,3 +66,40 @@ void loop() {
 
 ## Circuit Wiring
 (For Wokwi / Tinkercad / Hardware)ComponentArduino Uno PinNotesPotentiometerA0 (SIG), 5V (VCC), GNDSimulates analog sensor inputStatus LED (Green)Pin 13 (via 220Ω resistor) & GNDControlled by Task B (1000 ms)Alert LED (Red)Pin 8 (via 220Ω resistor) & GNDToggled instantly by InterruptPush ButtonPin 2 and GNDUses internal pull-up (INPUT_PULLUP)
+
+3. README Content (README.md)
+Copy and paste this directly into your repository's README.md file:
+
+Markdown
+# Task 02: Timers and Non-Blocking Code
+
+## Overview
+This project demonstrates cooperative multitasking on an Arduino Uno without using `delay()`. Two independent tasks run at different frequencies using `millis()` timers, alongside a hardware interrupt for immediate button response.
+
+### Tasks Implemented
+1. **Task A (250 ms interval):** Reads an analog sensor on `A0` and logs the value over Serial.
+2. **Task B (1000 ms interval):** Toggles a status LED on `Pin 13` as a system heartbeat.
+3. **Hardware Interrupt (`Pin 2`):** Triggers an Interrupt Service Routine (`ISR`) on a falling edge to immediately toggle an alert LED on `Pin 8` with debounce protection.
+
+---
+
+## Why Non-Blocking Code Matters
+In embedded systems, calling `delay()` halts the CPU completely—nothing else can execute until the timer expires. If a system uses `delay(1000)` to blink an LED, it becomes blind to fast-changing sensor inputs or critical user button presses during that 1-second window, leading to missed events and sluggish behavior.
+
+By tracking elapsed time with `millis()` (`currentMillis - previousMillis >= interval`), the microcontroller checks whether each task is due and immediately moves on, allowing:
+- **Concurrent execution at different rates:** Fast sensor polling (`250 ms`) runs four times for every single slow LED toggle (`1000 ms`) without interfering with each other.
+- **Deterministic responsiveness:** Combining `millis()` with hardware interrupts (`attachInterrupt()`) ensures time-critical events (like emergency stops or button presses) are captured within microseconds rather than waiting for the main loop to finish.
+
+---
+
+## How to Run
+1. Open the project in **Wokwi**, **Tinkercad Circuits**, or the **Arduino IDE**.
+2. Wire the potentiometer to `A0`, Status LED to `Pin 13`, Alert LED to `Pin 8`, and Push Button between `Pin 2` and `GND`.
+3. Upload `main.ino` and open the **Serial Monitor** at `9600 baud`.
+4. Observe Task A logging every `250 ms`, Task B blinking every `1000 ms`, and press the button at any time to see the Alert LED toggle instantaneously.
+Quick Submission Checklist
+Create a new Public repository on GitHub (e.g., upstart-embedded-task02).
+
+Add main.ino and README.md using the code and text above.
+
+Open your GitHub repo link in an Incognito tab to confirm it is publicly accessible, then paste the URL into your Task 02 submission box on the UpStartInterns portal.
